@@ -75,7 +75,10 @@ no Mermaid do índice e vice-versa.
 
 ## Onde a IA errou e como percebi
 
-1. **Motivo inventado para a migração para a AWS.** Ao montar a ADR-010, a primeira explicação proposta foi que a VPS "não aguentava mais" (Postgres apertado à tarde, disco em 85%). Os fatos existem no `#arquitetura` (2020-02-12 e 2020-05-06), mas **nenhuma fonte liga esses fatos à migração**: a migração só aparece em 2021-06-07, já concluída. Correção: a ADR-010 registra os sinais como contexto, diz explicitamente que não foram adotados como motivo e marca motivo, alternativas e decisores como Needs Input.
+1. **Motivo inventado para a migração para a AWS.**
+   - *O que a IA afirmou:* no rascunho da ADR-010, o contexto dizia que a Horalis saiu da VPS porque ela "não aguentava mais", citando o Postgres apertado à tarde e o disco em 85%. Lido de relance, parecia bem fundamentado.
+   - *Como percebi:* desconfiei porque o texto não citava nenhuma mensagem sobre a migração em si. Perguntei de onde vinha esse motivo e fui atrás das datas no `contexto/slack/arquitetura.md`. Os dois fatos existem, mas são de 2020-02-12 (discussão da fila) e 2020-05-06 (limpeza de backups), mais de um ano antes, e nenhum fala em sair da VPS. A migração só aparece em 2021-06-07, já concluída ("a migração da VPS pra AWS terminou na sexta"), sem discussão anterior. No git, o primeiro rastro é o `69b2887` (2021-05-11), que só ajusta o `TrustProxies`. O próprio `contexto/LEIA-ME.md` avisa que "há decisões que aparecem só depois de tomadas".
+   - *Correção:* a IA tinha juntado dois fatos verdadeiros numa causa que nenhuma fonte afirma. Pedi para reescrever: a ADR-010 mantém os sinais de 2020 como contexto, diz explicitamente que eles **não** foram adotados como motivo e marca como Needs Input o motivo, as alternativas e quem decidiu.
 
 2. **Economia de RDS como motivo da unificação do banco.** Lendo o `#geral`, a frase "a unificação do banco foi pra economizar no RDS" (Helena, 2023-10-17, confirmada pelo Thiago) é convincente. A ata de 2022-05-20 diz o contrário com todas as letras: "Não foi motivo da escolha; Rafael pediu para não vender a mudança internamente como economia, porque o motivo é o deploy". Correção: a ADR-014 adota a ata (contemporânea, escrita por participante, com opções e critérios) e registra a divergência.
 
