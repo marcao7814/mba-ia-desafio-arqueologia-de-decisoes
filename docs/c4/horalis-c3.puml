@@ -11,7 +11,8 @@ ContainerDb(s3, "Armazenamento de anexos", "Amazon S3", "Bucket privado.")
 System_Ext(meta, "WhatsApp Cloud API (Meta)", "Graph API.")
 System_Ext(twilio, "Twilio", "SMS.")
 
-Container_Boundary(laravel, "Aplicação Laravel (web, worker e scheduler compartilham este código)") {
+' web, worker e scheduler executam este mesmo código (ver C2)
+Container_Boundary(laravel, "Aplicação Laravel") {
     Component(painel, "Controllers do painel", "Laravel Controllers + Blade", "Login, agenda, agendamentos, pacientes, profissionais, anexos e lista de espera (routes/web.php).")
     Component(api, "Controllers da API v1", "Laravel Controllers + API Resources", "POST /auth/token, GET /horarios, GET/POST /agendamentos (com reagendamento), DELETE /agendamentos/{id} (routes/api.php).")
     Component(auth, "Autenticação", "Laravel Auth (sessão) + Sanctum", "Sessão no Redis para o painel; tokens opacos por dispositivo para a API.")
@@ -54,6 +55,9 @@ Rel(job, canais, "Envia a mensagem")
 Rel(canais, meta, "Template de WhatsApp", "HTTPS")
 Rel(canais, twilio, "SMS", "HTTPS")
 Rel(relatorio, models, "Consulta agendamentos")
+
+' layout: tira os controllers do painel de baixo do título do boundary
+Lay_R(painel, api)
 
 SHOW_LEGEND()
 @enduml
